@@ -90,7 +90,7 @@ add_action('wp_enqueue_scripts', function () {
  */
 function rle_purge_caches_on_upgrade() {
     if (get_option('rle_asset_version') === RLE_VERSION) return;
-    update_option('rle_asset_version', RLE_VERSION, false);
+    update_option('rle_asset_version', RLE_VERSION);
     if (function_exists('wpfc_clear_all_cache')) wpfc_clear_all_cache(true);
     if (isset($GLOBALS['wp_fastest_cache']) && method_exists($GLOBALS['wp_fastest_cache'], 'deleteCache')) $GLOBALS['wp_fastest_cache']->deleteCache(true);
     if (function_exists('rocket_clean_domain')) rocket_clean_domain();

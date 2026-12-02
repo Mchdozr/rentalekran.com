@@ -112,6 +112,7 @@ assert.ok(exists('assets/img/og-rental-ekran.jpg'));
 assert.ok(exists('assets/rental-ekran-logo.png'), 'plugin logo asset missing');
 for (const f of ['inter-latin', 'inter-tr', 'archivo-latin', 'archivo-tr']) assert.ok(exists(`assets/fonts/${f}.woff2`), f);
 assert.doesNotMatch(css, /fonts\.googleapis|@import/);
+assert.match(layout, /rle_font_faces/);
 
 /* Front-end behaviour */
 assert.match(planner, /\[data-rle-slider\] \.product-slider-track, \[data-lightbox-group\]/);

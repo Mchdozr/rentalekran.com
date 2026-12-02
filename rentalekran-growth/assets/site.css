@@ -1,8 +1,4 @@
-/* Rental Ekran 3.0 — self-hosted fonts, no UI framework, no third-party requests. */
-@font-face{font-family:"Inter";src:url(fonts/inter-latin.woff2) format("woff2");font-weight:400 700;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F,U+20BA,U+2122,U+2190-2199,U+2212,U+2215,U+2264-2265}
-@font-face{font-family:"Inter";src:url(fonts/inter-tr.woff2) format("woff2");font-weight:400 700;font-style:normal;font-display:swap;unicode-range:U+011E-011F,U+0130-0131,U+015E-015F}
-@font-face{font-family:"Archivo";src:url(fonts/archivo-latin.woff2) format("woff2");font-weight:500 800;font-stretch:75% 100%;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F,U+20BA,U+2122,U+2190-2199,U+2212,U+2215,U+2264-2265}
-@font-face{font-family:"Archivo";src:url(fonts/archivo-tr.woff2) format("woff2");font-weight:500 800;font-stretch:75% 100%;font-style:normal;font-display:swap;unicode-range:U+011E-011F,U+0130-0131,U+015E-015F}
+/* Rental Ekran 3.0 — no UI framework, no third-party requests. @font-face is printed inline with absolute URLs (see layout.php) so cache/minify plugins cannot break font paths. */
 
 :root{
   --ink:#121317;--ink-2:#2c2f36;--muted:#5d636d;--soft:#6a707a;

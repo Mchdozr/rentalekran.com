@@ -197,7 +197,7 @@ function rle_render_shell_open() {
     ?><!doctype html><html lang="tr"><head><meta charset="<?php bloginfo('charset'); ?>"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101114"><meta name="format-detection" content="telephone=no">
 <link rel="preload" href="<?php echo esc_url(RLE_URL . 'assets/fonts/inter-latin.woff2'); ?>" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="<?php echo esc_url(RLE_URL . 'assets/fonts/archivo-latin.woff2'); ?>" as="font" type="font/woff2" crossorigin>
-<?php wp_head(); ?></head>
+<?php rle_font_faces(); wp_head(); ?></head>
 <body class="<?php echo esc_attr($body); ?>"><a class="skip-link" href="#main">İçeriğe geç</a><?php wp_body_open(); rle_icon_sprite(); ?>
     <?php
     rle_render_header();
@@ -205,6 +205,19 @@ function rle_render_shell_open() {
     if (rle_preview()) {
         echo '<div class="preview-notice wrap">Yönetici önizlemesi — bu görünüm ziyaretçilere açık değildir.</div>';
     }
+}
+
+function rle_font_faces() {
+    $f = RLE_URL . 'assets/fonts/';
+    $latin = 'U+0000-00FF,U+0152-0153,U+2000-206F,U+20BA,U+2122,U+2190-2199,U+2212,U+2215,U+2264-2265';
+    $tr = 'U+011E-011F,U+0130-0131,U+015E-015F';
+    $css = '';
+    foreach (array(array('Inter', 'inter', '400 700', ''), array('Archivo', 'archivo', '500 800', 'font-stretch:75% 100%;')) as $font) {
+        foreach (array(array('latin', $latin), array('tr', $tr)) as $sub) {
+            $css .= '@font-face{font-family:"' . $font[0] . '";src:url(' . esc_url($f . $font[1] . '-' . $sub[0] . '.woff2') . ') format("woff2");font-weight:' . $font[2] . ';' . $font[3] . 'font-style:normal;font-display:swap;unicode-range:' . $sub[1] . '}';
+        }
+    }
+    echo '<style id="rle-fonts">' . $css . '</style>' . "\n";
 }
 
 function rle_render_shell_close() {
