@@ -158,12 +158,8 @@ function rle_smart_url($slug) {
 
 /** Cheap content fingerprint used as dateModified / sitemap lastmod. */
 function rle_content_modified() {
-    static $time;
-    if ($time === null) {
-        $time = 0;
-        foreach (array('includes/keywords.json', 'includes/products.json', 'includes/content.php', 'templates/page.php', 'templates/guides.php') as $rel) {
-            if (is_file(RLE_DIR . $rel)) $time = max($time, filemtime(RLE_DIR . $rel));
-        }
-    }
+    // Editorial date kept in keywords.json; bump it when page copy changes (deploys must not fake freshness).
+    $date = isset(rle_keywords()['contentUpdated']) ? rle_keywords()['contentUpdated'] : '2026-12-02';
+    $time = strtotime($date . ' 10:00:00 Europe/Istanbul');
     return $time ?: time();
 }

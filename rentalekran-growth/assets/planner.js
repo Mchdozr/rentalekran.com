@@ -249,7 +249,7 @@
       let advice = 'En yakın izleyici ' + fmt(d, d % 1 ? 1 : 0) + ' m: başlangıç için ' + rec.range + ' aralığı (' + rec.series + ') uygundur. ';
       const adv = out('advice');
       adv.classList.remove('is-warn');
-      if (pitch > rec.max * 1.05) { advice += 'Seçtiğiniz ' + label + ' bu mesafe için kaba kalabilir; pikseller ayrı ayrı görülebilir.'; adv.classList.add('is-warn'); }
+      if (pitch > d * 1.15 && pitch > rec.max * 1.05) { advice += 'Seçtiğiniz ' + label + ' bu mesafe için kaba kalabilir; pikseller ayrı ayrı görülebilir.'; adv.classList.add('is-warn'); }
       else if (pitch < rec.min * 0.7) advice += 'Seçtiğiniz ' + label + ' bu mesafe için gereğinden ince olabilir; küçük yazı yoksa daha geniş aralık bütçeyi rahatlatır.';
       else advice += 'Seçtiğiniz ' + label + ' bu mesafe için uygun.';
       adv.textContent = advice;
@@ -387,7 +387,7 @@
 
   /* Reveal on scroll — only for elements below the first screen, so content is never hidden for crawlers */
   if (!reduce && 'IntersectionObserver' in root) {
-    const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('is-visible'); io.unobserve(en.target); } }), {rootMargin: '0px 0px -6% 0px', threshold: 0.06});
+    const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { const t = en.target; t.classList.add('is-visible'); io.unobserve(t); setTimeout(() => { t.style.transitionDelay = ''; }, 800); } }), {rootMargin: '0px 0px -6% 0px', threshold: 0.06});
     $$('.product-card, .use-card, .guide-card, .process-step, .blog-card, .field-gallery figure, .knowledge-card, .service-card, .detail-card').forEach((el, i) => {
       if (el.getBoundingClientRect().top < root.innerHeight) return;
       el.classList.add('rle-reveal');

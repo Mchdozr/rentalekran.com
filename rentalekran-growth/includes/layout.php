@@ -247,6 +247,12 @@ function rle_clean_foreign_hooks() {
                     $ref = new ReflectionFunction($fn);
                     if (strpos(wp_normalize_path((string) $ref->getFileName()), wp_normalize_path(RLE_DIR)) === 0) $keep = true;
                 }
+                if (!$keep) {
+                    // Keep analytics, tag managers and consent banners from other plugins.
+                    $label = is_string($fn) ? $fn : (is_array($fn) ? (is_object($fn[0]) ? get_class($fn[0]) : (string) $fn[0]) . '::' . $fn[1] : '');
+                    if ($fn instanceof Closure) { $ref = new ReflectionFunction($fn); $label = (string) $ref->getFileName(); }
+                    if (preg_match('/gtag|analytics|tag_?manager|gtm|sitekit|site-kit|cookie|consent|kvkk|gdpr|pixel|clarity|hotjar|yandex|metrica/i', $label)) $keep = true;
+                }
                 if (!$keep) remove_action($hook, $fn, $priority);
             }
         }

@@ -105,6 +105,9 @@ add_filter('robots_txt', function ($output, $public) {
         $lines[] = 'User-agent: ' . $bot;
         $lines[] = 'Allow: /';
         $lines[] = 'Disallow: /wp-admin/';
+        $lines[] = 'Disallow: /?s=';
+        $lines[] = 'Disallow: /*?rle_original=';
+        $lines[] = 'Disallow: /*?rle_preview=';
         $lines[] = '';
     }
     $lines[] = 'Sitemap: ' . home_url('/wp-sitemap.xml');

@@ -86,7 +86,7 @@ function rle_schema($slug) {
     if ($slug === 'sik-sorulan-sorular') $types = array('FAQPage');
     $entry = array('@type' => count($types) === 1 ? $types[0] : $types, '@id' => $url . '#webpage', 'url' => $url, 'name' => $page['title'], 'description' => $page['description'], 'isPartOf' => array('@id' => $home . '#website'), 'about' => $org_ref, 'inLanguage' => 'tr-TR', 'dateModified' => $modified, 'primaryImageOfPage' => array('@type' => 'ImageObject', 'url' => $image['url'], 'width' => $image['width'], 'height' => $image['height']));
     $answers = rle_quick_answers();
-    if (isset($answers[$slug])) $entry['speakable'] = array('@type' => 'SpeakableSpecification', 'cssSelector' => array('h1', '.quick-answer'));
+    if ($slug !== '' && isset($answers[$slug])) $entry['speakable'] = array('@type' => 'SpeakableSpecification', 'cssSelector' => array('h1', '.quick-answer'));
     $nodes = array(rle_org_node(), $web);
     if ($slug !== '') {
         $crumbs = array();
@@ -112,7 +112,7 @@ function rle_schema($slug) {
         $entry['mainEntity'] = array('@id' => $url . '#service');
     }
     if (in_array($slug, array('led-ekran-secim-rehberi', 'led-ekran-fiyatlari', 'ic-mekan-dis-mekan-led-ekran', 'led-ekran-kiralama', 'led-ekran-satisi', 'istanbul-led-ekran'), true)) {
-        $nodes[] = array('@type' => 'Article', '@id' => $url . '#article', 'headline' => $page['name'], 'description' => $page['description'], 'author' => array('@type' => 'Organization', 'name' => 'Rental Ekran teknik ekibi', 'url' => rle_canonical_for('hakkimizda')), 'publisher' => $org_ref, 'dateModified' => $modified, 'datePublished' => '2026-10-30T10:00:00+03:00', 'image' => $image['url'], 'mainEntityOfPage' => array('@id' => $url . '#webpage'), 'inLanguage' => 'tr-TR');
+        $nodes[] = array('@type' => 'Article', '@id' => $url . '#article', 'headline' => $page['name'], 'description' => $page['description'], 'author' => array('@type' => 'Organization', 'name' => 'Rental Ekran teknik ekibi', 'url' => rle_canonical_for('hakkimizda')), 'publisher' => $org_ref, 'dateModified' => $modified, 'image' => $image['url'], 'mainEntityOfPage' => array('@id' => $url . '#webpage'), 'inLanguage' => 'tr-TR');
     }
     if ($slug === 'led-ekran-hesaplama') {
         $nodes[] = array('@type' => 'WebApplication', '@id' => $url . '#app', 'name' => 'LED ekran hesaplama aracı', 'url' => $url, 'applicationCategory' => 'UtilitiesApplication', 'operatingSystem' => 'Web tarayıcı', 'browserRequirements' => 'JavaScript', 'isAccessibleForFree' => true, 'offers' => array('@type' => 'Offer', 'price' => '0', 'priceCurrency' => 'TRY'), 'featureList' => array('İzleme mesafesine göre piksel aralığı önerisi', 'Ekran çözünürlüğü hesabı', 'Kabin adedi ve gerçek ekran ölçüsü', 'Yaklaşık ağırlık ve güç tüketimi'), 'provider' => $org_ref, 'inLanguage' => 'tr-TR');

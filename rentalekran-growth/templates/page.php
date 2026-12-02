@@ -259,6 +259,7 @@ elseif ($route === 'led-ekran-hesaplama'): ?>
 elseif ($route === 'led-ekran-sozlugu'):
     $terms = rle_glossary(); ?>
 <section class="page-hero wrap"><p class="eyebrow"><?php echo rle_icon('book'); ?> BİLGİ MERKEZİ</p><h1>LED ekran sözlüğü</h1><p class="page-lead">Teklif ve teknik tablolarda karşınıza çıkan <?php echo esc_html(count($terms)); ?> terimin sade Türkçe açıklaması. Her terim, konuyu derinleştiren sayfaya bağlanır.</p><?php rle_updated_line(); ?></section>
+<div class="wrap"><?php rle_quick_answer('led-ekran-sozlugu'); ?></div>
 <section class="section wrap compact glossary-layout">
     <nav class="glossary-index" aria-label="Terimler"><p class="eyebrow">TERİMLER</p><ol><?php foreach ($terms as $t): ?><li><a href="#<?php echo esc_attr(sanitize_title($t[0])); ?>"><?php echo esc_html($t[0]); ?></a></li><?php endforeach; ?></ol></nav>
     <dl class="glossary"><?php foreach ($terms as $t): $url = rle_smart_url($t[2]); ?><div class="glossary-item" id="<?php echo esc_attr(sanitize_title($t[0])); ?>"><dt><?php echo esc_html($t[0]); ?></dt><dd><p><?php echo esc_html($t[1]); ?></p><?php if ($url): ?><a class="text-link" href="<?php echo esc_url($url); ?>">İlgili sayfa <?php echo rle_icon('arrow'); ?></a><?php endif; ?></dd></div><?php endforeach; ?></dl>
