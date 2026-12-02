@@ -5,7 +5,7 @@
 @font-face{font-family:"Archivo";src:url(fonts/archivo-tr.woff2) format("woff2");font-weight:500 800;font-stretch:75% 100%;font-style:normal;font-display:swap;unicode-range:U+011E-011F,U+0130-0131,U+015E-015F}
 
 :root{
-  --ink:#121317;--ink-2:#2c2f36;--muted:#5d636d;--soft:#868c96;
+  --ink:#121317;--ink-2:#2c2f36;--muted:#5d636d;--soft:#6a707a;
   --line:#e3e1dc;--line-2:#d3d0c9;--bg:#f7f6f3;--tint:#efede8;--surface:#fff;
   --brand:#c4161c;--brand-ink:#a10f14;--brand-soft:#fbeceb;
   --night:#101114;--night-2:#1a1c21;--night-line:#2c2f36;
@@ -25,8 +25,8 @@ html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header) + 24px);-webki
 .rle-site{margin:0;overflow-x:clip;background:var(--bg);color:var(--ink-2);font:400 16px/1.65 var(--body);font-feature-settings:"cv11","ss01";-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
 .rle-site img{display:block;max-width:100%;height:auto}
 .rle-site svg{display:block;max-width:100%}
-.rle-site a{color:inherit;text-decoration:none}
-.rle-site button,.rle-site input,.rle-site select,.rle-site textarea{font:inherit;color:inherit}
+.rle-site :where(a){color:inherit;text-decoration:none}
+.rle-site :where(button,input,select,textarea){font:inherit;color:inherit}
 .rle-site h1,.rle-site h2,.rle-site h3,.rle-site h4{font-family:var(--display);font-stretch:85%;color:var(--ink);margin:0 0 .5em;line-height:1.08;letter-spacing:-.015em;font-weight:700;text-wrap:balance}
 .rle-site h1{overflow-wrap:break-word;hyphens:auto;font-size:clamp(40px,6.4vw,88px);font-weight:800;letter-spacing:-.03em;line-height:.98}
 .rle-site h2{font-size:clamp(28px,3.4vw,46px)}
@@ -123,6 +123,7 @@ html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header) + 24px);-webki
 @media (max-width:1240px){.header-phone span{display:none}.header-phone{padding:10px;border:1px solid var(--line-2);border-radius:12px}}
 @media (max-width:1100px){
   :root{--header:64px}
+  .site-header,.site-header.is-scrolled{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--bg)}
   .menu-toggle{display:grid}
   .header-bar{justify-content:space-between}
   .main-nav{position:fixed;inset:var(--header) 0 0;z-index:99;display:block;padding:12px var(--gutter) 120px;background:var(--bg);overflow-y:auto;opacity:0;transform:translateY(-10px);transition:opacity .22s var(--ease),transform .22s var(--ease),visibility .22s;visibility:hidden;pointer-events:none}
@@ -206,7 +207,8 @@ html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header) + 24px);-webki
 .mode-copy .text-link{margin-top:auto}
 .mode-card--dark{background:var(--night);border-color:var(--night)}
 .mode-card--dark h3,.mode-card--dark .text-link{color:#fff}
-.mode-card--dark .mode-copy>span:not(.eyebrow){color:#c9ccd2}
+.mode-card--dark .mode-copy>span:not(.eyebrow):not(.mode-list):not(.text-link){color:#c9ccd2}
+.mode-card--dark .mode-list{color:#e3e5e8}
 .mode-card--dark .eyebrow{color:#ff8f86}
 .region-note{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;margin-top:24px!important;padding:16px 20px;border-radius:var(--r);background:var(--surface);border:1px solid var(--line);color:var(--muted);font-size:15px}
 .region-note .icon{color:var(--brand);margin-top:4px}
@@ -474,7 +476,7 @@ html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header) + 24px);-webki
 .blog-card-media{display:block;aspect-ratio:16/9;background:#fff;overflow:hidden}
 .blog-card-media img{width:100%;height:100%;object-fit:contain;padding:8px;transition:transform .5s var(--ease)}
 .blog-card:hover .blog-card-media img{transform:scale(1.04)}
-.blog-card-placeholder{display:grid;place-items:center;height:100%;font:800 28px var(--display);color:var(--line-2)}
+.blog-card-placeholder{display:grid;place-items:center;height:100%;font:800 28px var(--display);color:var(--soft)}
 .blog-card-body{display:flex;flex-direction:column;gap:8px;padding:20px 22px 24px}
 .blog-card-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:0!important;font-size:12.5px;color:var(--soft)}
 .blog-card-meta .icon{width:14px;height:14px}

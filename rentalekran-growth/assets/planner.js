@@ -215,7 +215,7 @@
   if (calcForm) {
     const out = k => $('[data-out="' + k + '"]', calcForm);
     const nearest = ratio => {
-      const list = [['16:9', 16 / 9], ['16:10', 1.6], ['4:3', 4 / 3], ['21:9', 21 / 9], ['1:1', 1], ['2:1', 2], ['3:1', 3]];
+      const list = [['16:9’a', 16 / 9], ['16:10’a', 1.6], ['4:3’e', 4 / 3], ['21:9’a', 21 / 9], ['1:1’e', 1], ['2:1’e', 2], ['3:1’e', 3]];
       return list.reduce((a, b) => Math.abs(b[1] - ratio) < Math.abs(a[1] - ratio) ? b : a);
     };
     const run = () => {
@@ -231,7 +231,7 @@
       out('count').textContent = r.count + ' kabin (' + r.columns + ' × ' + r.rows + ')';
       out('area').textContent = fmt(r.area) + ' m²';
       out('px').textContent = int(r.pixels);
-      out('ratio').textContent = fmt(r.ratio) + ' : 1 (' + near[0] + '’e yakın)';
+      out('ratio').textContent = fmt(r.ratio) + ' : 1 (' + near[0] + ' yakın)';
       out('kg').textContent = '≈ ' + int(r.kg) + ' kg';
       out('power').textContent = '≈ ' + fmt(r.powerAvg, 1) + ' / ' + fmt(r.powerMax, 1) + ' kW';
       out('view').textContent = '≈ ' + r.viewMin + '–' + r.viewMax + ' m';

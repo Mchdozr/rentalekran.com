@@ -5,6 +5,12 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  # Commits pushed by the weekly SEO job use GITHUB_TOKEN and do not trigger
+  # push workflows; deploy them once that job finishes successfully.
+  workflow_run:
+    workflows: ["Weekly SEO content"]
+    types: [completed]
+    branches: [main]
 
 concurrency:
   group: deploy-${{ github.ref }}
@@ -24,13 +30,14 @@ jobs:
         run: node tests/audit.test.mjs
 
   deploy:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
+    if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'workflow_dispatch' || (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success')
     needs: test
     runs-on: ubuntu-latest
     environment: production
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: main
           fetch-depth: 0
       - name: Require FTP secrets
         env:
@@ -56,3 +63,18 @@ jobs:
             **/.git*/**
             **/node_modules/**
             **/*.md
+      - name: Warm caches and run upgrade hook
+        continue-on-error: true
+        run: |
+          sleep 5
+          for path in "/?rle_cache_bust=${GITHUB_RUN_ID}" "/wp-cron.php?doing_wp_cron" "/" "/llms.txt" "/wp-sitemap.xml"; do
+            curl -s -o /dev/null -w "%{http_code} ${path}\n" -A "RentalEkranDeploy/1.0" "https://rentalekran.com${path}" || true
+          done
+      - name: Notify IndexNow (Bing, Yandex)
+        continue-on-error: true
+        run: |
+          KEY=$(grep -o "RLE_INDEXNOW_KEY', '[a-f0-9]*'" rentalekran-growth/includes/geo.php | grep -o "[a-f0-9]\{32\}")
+          URLS=$( (curl -s https://rentalekran.com/wp-sitemap-rentalekran-1.xml; curl -s https://rentalekran.com/wp-sitemap-posts-post-1.xml) | grep -o '<loc>[^<]*</loc>' | sed 's/<[^>]*>//g' | head -500)
+          [ -z "$URLS" ] && exit 0
+          JSON=$(printf '%s\n' "$URLS" | python3 -c "import json,sys;u=[l.strip() for l in sys.stdin if l.strip()];print(json.dumps({'host':'rentalekran.com','key':sys.argv[1],'keyLocation':'https://rentalekran.com/'+sys.argv[1]+'.txt','urlList':u}))" "$KEY")
+          curl -s -o /dev/null -w "IndexNow %{http_code}\n" -H "Content-Type: application/json; charset=utf-8" -d "$JSON" https://api.indexnow.org/indexnow

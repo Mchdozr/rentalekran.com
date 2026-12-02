@@ -68,9 +68,18 @@ function rle_llms_text($full = false) {
     return implode("\n", $out) . "\n";
 }
 
+/** IndexNow ownership key (Bing, Yandex, Seznam…). Public by design. */
+define('RLE_INDEXNOW_KEY', '017173344d08ab31f42e8cbe8bb469fb');
+
 add_action('parse_request', function ($wp) {
     if (!rle_live()) return;
     $path = trim((string) $wp->request, '/');
+    if ($path === RLE_INDEXNOW_KEY . '.txt') {
+        status_header(200);
+        header('Content-Type: text/plain; charset=utf-8');
+        echo RLE_INDEXNOW_KEY;
+        exit;
+    }
     if ($path !== 'llms.txt' && $path !== 'llms-full.txt') return;
     status_header(200);
     header('Content-Type: text/plain; charset=utf-8');
