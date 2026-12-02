@@ -120,20 +120,34 @@ function rle_blog_related_posts($limit = 3) {
 }
 
 function rle_blog_post_schema() {
-    if (!rle_shell_active() || !is_singular('post')) return;
-    $url = get_permalink();
-    $data = array(
-        '@context' => 'https://schema.org',
-        '@type' => 'BlogPosting',
-        'headline' => get_the_title(),
-        'datePublished' => get_the_date('c'),
-        'dateModified' => get_the_modified_date('c'),
-        'author' => array('@type' => 'Organization', 'name' => 'Rental Ekran'),
-        'publisher' => array('@type' => 'Organization', 'name' => 'Rental Ekran', 'url' => home_url('/')),
-        'mainEntityOfPage' => $url,
-        'inLanguage' => 'tr-TR',
+    if (!rle_shell_active() || !is_singular('post') || rle_has_seo_plugin()) return;
+    $url = get_permalink(); $home = home_url('/');
+    $post = get_post();
+    $cats = get_the_category();
+    $words = count(preg_split('/\s+/u', trim(wp_strip_all_tags($post->post_content))));
+    $image = has_post_thumbnail() ? get_the_post_thumbnail_url(null, 'large') : RLE_URL . 'assets/img/og-rental-ekran.jpg';
+    $graph = array(
+        array(
+            '@type' => 'BlogPosting', '@id' => $url . '#article',
+            'headline' => get_the_title(),
+            'description' => rle_description(),
+            'datePublished' => get_the_date('c'),
+            'dateModified' => get_the_modified_date('c'),
+            'author' => array('@type' => 'Organization', 'name' => 'Rental Ekran teknik ekibi', 'url' => rle_canonical_for('hakkimizda')),
+            'publisher' => array('@type' => 'Organization', '@id' => $home . '#organization', 'name' => 'Rental Ekran', 'url' => $home, 'logo' => array('@type' => 'ImageObject', 'url' => rle_logo_url(), 'width' => 928, 'height' => 168)),
+            'mainEntityOfPage' => array('@type' => 'WebPage', '@id' => $url),
+            'image' => $image,
+            'wordCount' => $words,
+            'articleSection' => $cats ? $cats[0]->name : 'LED Ekran',
+            'inLanguage' => 'tr-TR',
+            'isPartOf' => array('@type' => 'Blog', '@id' => rle_canonical_for('blog-sayfasi') . '#blog', 'name' => 'Rental Ekran LED ekran blogu', 'url' => rle_canonical_for('blog-sayfasi')),
+        ),
+        array('@type' => 'BreadcrumbList', 'itemListElement' => array(
+            array('@type' => 'ListItem', 'position' => 1, 'name' => 'Ana sayfa', 'item' => $home),
+            array('@type' => 'ListItem', 'position' => 2, 'name' => 'Blog', 'item' => rle_canonical_for('blog-sayfasi')),
+            array('@type' => 'ListItem', 'position' => 3, 'name' => get_the_title(), 'item' => $url),
+        )),
     );
-    if (has_post_thumbnail()) $data['image'] = get_the_post_thumbnail_url(null, 'large');
-    echo '<script type="application/ld+json">' . wp_json_encode($data, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . '</script>' . "\n";
+    echo rle_json_ld(array('@context' => 'https://schema.org', '@graph' => $graph));
 }
 add_action('wp_head', 'rle_blog_post_schema', 6);

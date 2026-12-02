@@ -99,13 +99,13 @@ function rle_render_header() {
                 </li>
             </ul>
             <div class="nav-mobile-contact">
-                <a class="button" href="<?php echo rle_link('led-ekran-teklif'); ?>#planlayici">Ücretsiz teklif alın <?php echo rle_icon('arrow'); ?></a>
+                <a class="button" href="<?php echo rle_link('iletisim'); ?>#planlayici">Ücretsiz teklif alın <?php echo rle_icon('arrow'); ?></a>
                 <a class="button button--ghost" href="tel:<?php echo esc_attr($tel); ?>"><?php echo rle_icon('phone'); ?> <?php echo esc_html($settings['phone']); ?></a>
             </div>
         </nav>
         <div class="header-actions">
             <a class="header-phone" href="tel:<?php echo esc_attr($tel); ?>"><?php echo rle_icon('phone'); ?><span><?php echo esc_html($settings['phone']); ?></span></a>
-            <a class="button button--sm header-cta" href="<?php echo rle_link('led-ekran-teklif'); ?>#planlayici">Teklif alın</a>
+            <a class="button button--sm header-cta" href="<?php echo rle_link('iletisim'); ?>#planlayici">Teklif alın</a>
             <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Menüyü aç"><?php echo rle_icon('menu', 'i-open') . rle_icon('close', 'i-close'); ?></button>
         </div>
     </div>
@@ -122,11 +122,11 @@ function rle_render_footer() {
 <footer class="site-footer">
     <div class="footer-cta wrap">
         <div>
-            <p class="eyebrow eyebrow--light">PROJENİZİ KONUŞALIM</p>
-            <p class="footer-cta-title">Ölçüyü siz verin,<br>ekranı birlikte netleştirelim.</p>
+            <p class="eyebrow eyebrow--light">HIZLI İLETİŞİM</p>
+            <p class="footer-cta-title">Bir telefon<br>uzağınızdayız.</p>
         </div>
         <div class="footer-cta-actions">
-            <a class="button button--light" href="<?php echo rle_link('led-ekran-teklif'); ?>#planlayici">Teklif formu <?php echo rle_icon('arrow'); ?></a>
+            <a class="button button--light" href="<?php echo rle_link('iletisim'); ?>#planlayici">Teklif formu <?php echo rle_icon('arrow'); ?></a>
             <a class="button button--outline-light" href="<?php echo esc_url($wa); ?>" target="_blank" rel="noopener" data-track="whatsapp"><?php echo rle_icon('wa'); ?> WhatsApp</a>
             <a class="button button--outline-light" href="tel:<?php echo esc_attr($tel); ?>" data-track="phone"><?php echo rle_icon('phone'); ?> Hemen arayın</a>
         </div>
@@ -182,7 +182,7 @@ function rle_render_footer() {
 <nav class="action-bar" aria-label="Hızlı iletişim">
     <a href="tel:<?php echo esc_attr($tel); ?>" data-track="phone"><?php echo rle_icon('phone'); ?><span>Ara</span></a>
     <a href="<?php echo esc_url($wa); ?>" target="_blank" rel="noopener" data-track="whatsapp"><?php echo rle_icon('wa'); ?><span>WhatsApp</span></a>
-    <a class="action-primary" href="<?php echo rle_link('led-ekran-teklif'); ?>#planlayici"><span>Teklif alın</span><?php echo rle_icon('arrow'); ?></a>
+    <a class="action-primary" href="<?php echo rle_link('iletisim'); ?>#planlayici"><span>Teklif alın</span><?php echo rle_icon('arrow'); ?></a>
 </nav>
 <a class="wa-float" href="<?php echo esc_url($wa); ?>" target="_blank" rel="noopener" aria-label="WhatsApp ile yazın" data-track="whatsapp"><?php echo rle_icon('wa'); ?></a>
     <?php

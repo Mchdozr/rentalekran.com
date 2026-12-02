@@ -42,7 +42,7 @@ $cabinets = array('500x500' => '500 × 500 mm (rental / AIR)', '500x1000' => '50
                 <div><dt>İdeal izleme aralığı</dt><dd data-out="view">≈ 5–8 m</dd></div>
             </dl>
             <p class="calc-advice" data-out="advice">En yakın izleyici 3 m: P2.5–P3.9 aralığı başlangıç için uygundur. Seçtiğiniz P2.604 bu mesafe için uygun.</p>
-            <div class="actions"><a class="button" data-out="quote" href="<?php echo esc_url(rle_navigation_url('led-ekran-teklif')); ?>#planlayici">Bu ölçüyle teklif isteyin <?php echo rle_icon('arrow'); ?></a><button class="button button--ghost" type="button" data-copy><?php echo rle_icon('check'); ?> Sonucu kopyala</button></div>
+            <div class="actions"><a class="button" data-out="quote" href="<?php echo esc_url(rle_navigation_url('iletisim')); ?>#planlayici">Bu ölçüyle teklif isteyin <?php echo rle_icon('arrow'); ?></a><button class="button button--ghost" type="button" data-copy><?php echo rle_icon('check'); ?> Sonucu kopyala</button></div>
             <p class="small muted">Sonuçlar yaklaşık değerdir. Kesin çözünürlük, ağırlık ve güç; seçilen modelin teknik belgesi ve montaj projesiyle teklif aşamasında doğrulanır.</p>
         </div>
     </form>

@@ -39,7 +39,7 @@ rle_render_shell_open();
         </div>
         <aside class="article-aside">
             <?php if (count($toc) > 2): ?><nav class="toc" aria-label="Bu yazıda"><p class="eyebrow">BU YAZIDA</p><ol><?php foreach ($toc as $t): ?><li><a href="#<?php echo esc_attr($t[0]); ?>"><?php echo esc_html($t[1]); ?></a></li><?php endforeach; ?></ol></nav><?php endif; ?>
-            <div class="aside-cta"><p class="aside-cta-title">Projeniz için teklif</p><p>Ölçü, şehir ve tarih yeterli. Yanıtı yazılı alırsınız.</p><a class="button button--sm" href="<?php echo rle_link('led-ekran-teklif'); ?>#planlayici">Teklif alın <?php echo rle_icon('arrow'); ?></a><a class="aside-phone" href="tel:<?php echo esc_attr(preg_replace('/[^+0-9]/', '', $settings['phone'])); ?>"><?php echo rle_icon('phone'); ?> <?php echo esc_html($settings['phone']); ?></a></div>
+            <div class="aside-cta"><p class="aside-cta-title">Projeniz için teklif</p><p>Ölçü, şehir ve tarih yeterli. Yanıtı yazılı alırsınız.</p><a class="button button--sm" href="<?php echo rle_link('iletisim'); ?>#planlayici">Teklif alın <?php echo rle_icon('arrow'); ?></a><a class="aside-phone" href="tel:<?php echo esc_attr(preg_replace('/[^+0-9]/', '', $settings['phone'])); ?>"><?php echo rle_icon('phone'); ?> <?php echo esc_html($settings['phone']); ?></a></div>
         </aside>
     </div>
 </article>

@@ -77,6 +77,10 @@ function rle_routes() {
 function rle_canonical_for($slug) {
     return home_url($slug === '' ? '/' : '/' . $slug . '/');
 }
+/** Canonical target for duplicate routes (the quote form lives on /iletisim/). */
+function rle_canonical_target($slug) {
+    return $slug === 'led-ekran-teklif' ? 'iletisim' : $slug;
+}
 function rle_logo_url() {
     return RLE_URL . 'assets/rental-ekran-logo.png';
 }

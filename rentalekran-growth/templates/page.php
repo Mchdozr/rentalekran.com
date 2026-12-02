@@ -19,7 +19,7 @@ if ($route === ''): ?>
             <p class="hero-tagline">Satış, kiralama ve kurulum — sahne, fuar, vitrin ve kurumsal alanlar için.</p>
             <p class="hero-intro">LED ekran ile içeriğinizi büyük ölçekte gösterin. Rental Ekran olarak satış ve kiralama taleplerinizi ölçü, izleme mesafesi ve mekân koşullarına göre değerlendiriyor; gerçek ekran ölçüsünü, kabin adedini ve kurulum kapsamını yazılı teklifle netleştiriyoruz.</p>
             <div class="actions">
-                <a class="button button--lg" href="<?php echo rle_link('led-ekran-teklif'); ?>#planlayici">Ücretsiz teklif alın <?php echo rle_icon('arrow'); ?></a>
+                <a class="button button--lg" href="<?php echo rle_link('iletisim'); ?>#planlayici">Ücretsiz teklif alın <?php echo rle_icon('arrow'); ?></a>
                 <a class="button button--ghost button--lg" href="<?php echo rle_link('led-ekran-hesaplama'); ?>"><?php echo rle_icon('calc'); ?> Ekranınızı hesaplayın</a>
             </div>
             <dl class="hero-facts">
@@ -59,7 +59,7 @@ if ($route === ''): ?>
             <span class="mode-copy"><span class="eyebrow">LED EKRAN KİRALAMA</span><h3>Etkinliğinize uygun görüntü.</h3><span>Fuar, sahne, düğün ve lansman için tarih, kullanım süresi ve mekâna göre kiralama: nakliye, kurulum, operatör ve söküm dahil planlanır.</span><span class="mode-list"><span>Rental kabin, truss ve zemin desteği</span><span>Kamera çekimine uygun yenileme hızı</span><span>Kurulum ve söküm takvimi</span></span><span class="text-link">Kiralama sayfası <?php echo rle_icon('arrow'); ?></span></span>
         </a>
     </div>
-    <p class="region-note"><?php echo rle_icon('pin'); ?> Şişli, İstanbul’daki iletişim noktamızdan <a href="<?php echo rle_link('istanbul-led-ekran'); ?>">İstanbul projelerinizi</a> ve Türkiye genelindeki taleplerinizi değerlendiriyoruz. Nakliye, kurulum ve teknik destek kapsamı projenin şehrine göre teklifte netleşir.</p>
+    <p class="region-note"><?php echo rle_icon('pin'); ?><span>Şişli, İstanbul’daki iletişim noktamızdan <a href="<?php echo rle_link('istanbul-led-ekran'); ?>">İstanbul projelerinizi</a> ve Türkiye genelindeki taleplerinizi değerlendiriyoruz. Nakliye, kurulum ve teknik destek kapsamı projenin şehrine göre teklifte netleşir.</span></p>
 </section>
 
 <section class="section section--tint" aria-labelledby="collection-title"><div class="wrap">
@@ -101,7 +101,7 @@ if ($route === ''): ?>
 
 <?php /* ------------------------------------------------------------ CATALOG */
 elseif ($route === 'urunlerimiz'): ?>
-<section class="page-hero wrap"><p class="eyebrow">ÜRÜN KOLEKSİYONU · <?php echo esc_html(count(rle_products())); ?> SERİ + STADIUM</p><h1>LED ekran modelleri</h1><p class="page-lead">LED ekran satışı veya kiralama için önce kullanım alanını belirleyin. Ardından piksel aralığını, kabin yapısını ve bakım erişimini birlikte değerlendirin.</p><div class="actions"><a class="button" href="<?php echo rle_link('led-ekran-teklif'); ?>#planlayici">Model önerisi isteyin <?php echo rle_icon('arrow'); ?></a><a class="text-link" href="<?php echo rle_link('led-ekran-hesaplama'); ?>">Piksel aralığını hesaplayın →</a></div></section>
+<section class="page-hero wrap"><p class="eyebrow">ÜRÜN KOLEKSİYONU · <?php echo esc_html(count(rle_products())); ?> SERİ + STADIUM</p><h1>LED ekran modelleri</h1><p class="page-lead">LED ekran satışı veya kiralama için önce kullanım alanını belirleyin. Ardından piksel aralığını, kabin yapısını ve bakım erişimini birlikte değerlendirin.</p><div class="actions"><a class="button" href="<?php echo rle_link('iletisim'); ?>#planlayici">Model önerisi isteyin <?php echo rle_icon('arrow'); ?></a><a class="text-link" href="<?php echo rle_link('led-ekran-hesaplama'); ?>">Piksel aralığını hesaplayın →</a></div></section>
 <section class="section wrap compact"><div class="product-grid"><?php rle_cards(); ?></div></section>
 <section class="section wrap" aria-labelledby="family-title"><?php rle_section_head('KARŞILAŞTIRMA', 'Hangi aile, hangi ihtiyaç?', 'İlk değerlendirme için ürün ailelerinin öne çıkan kullanım alanı ve teklifte netleştirilecek konu.', 'family-title'); ?><div class="table-scroll" tabindex="0" role="region" aria-label="LED ekran ailesi karşılaştırması"><table class="compare-table"><caption class="visually-hidden">Ürün ailesine göre ilk değerlendirme</caption><thead><tr><th scope="col">Ürün ailesi</th><th scope="col">Öne çıkan özellik</th><th scope="col">Başlangıç ihtiyacı</th><th scope="col">Teklifte sorulacak konu</th></tr></thead><tbody><?php foreach (rle_products() as $p): ?><tr><th scope="row"><a href="<?php echo rle_link($p['slug']); ?>"><?php echo esc_html($p['name']); ?></a></th><td><?php echo esc_html($p['specs'][1][0] . ': ' . $p['specs'][1][1]); ?></td><td><?php echo esc_html($p['uses'][0]); ?></td><td><?php echo esc_html($p['specs'][2][1]); ?></td></tr><?php endforeach; ?></tbody></table></div></section>
 <?php rle_calc_teaser(); ?>
@@ -293,7 +293,7 @@ else:
     <article class="guide-article prose"><?php rle_quick_answer($route); echo $html; ?></article>
     <aside class="article-aside">
         <?php if (count($toc) > 2): ?><nav class="toc" aria-label="Bu sayfada"><p class="eyebrow">BU SAYFADA</p><ol><?php foreach ($toc as $t): ?><li><a href="#<?php echo esc_attr($t[0]); ?>"><?php echo esc_html($t[1]); ?></a></li><?php endforeach; ?></ol></nav><?php endif; ?>
-        <div class="aside-cta"><p class="aside-cta-title">Projeniz için teklif</p><p>Ölçü, şehir ve tarih yeterli. Yanıtı yazılı alırsınız.</p><a class="button button--sm" href="<?php echo rle_link('led-ekran-teklif'); ?>#planlayici">Teklif alın <?php echo rle_icon('arrow'); ?></a><a class="aside-phone" href="tel:<?php echo esc_attr($tel); ?>"><?php echo rle_icon('phone'); ?> <?php echo esc_html($settings['phone']); ?></a></div>
+        <div class="aside-cta"><p class="aside-cta-title">Projeniz için teklif</p><p>Ölçü, şehir ve tarih yeterli. Yanıtı yazılı alırsınız.</p><a class="button button--sm" href="<?php echo rle_link('iletisim'); ?>#planlayici">Teklif alın <?php echo rle_icon('arrow'); ?></a><a class="aside-phone" href="tel:<?php echo esc_attr($tel); ?>"><?php echo rle_icon('phone'); ?> <?php echo esc_html($settings['phone']); ?></a></div>
     </aside>
 </div>
 <?php if ($route === 'istanbul-led-ekran') rle_map(); ?>

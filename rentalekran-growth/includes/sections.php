@@ -49,7 +49,7 @@ function rle_product_card($p, $i, $heading = 'h3') {
             <span class="eyebrow"><?php echo esc_html($p['tag']); ?></span>
             <<?php echo $heading; ?> class="card-title"><?php echo esc_html($p['name']); ?></<?php echo $heading; ?>>
             <span class="card-text"><?php echo esc_html($p['intro']); ?></span>
-            <?php if (!empty($p['specs'][1][1])): ?><span class="card-chip"><?php echo esc_html($p['specs'][1][1]); ?></span><?php endif; ?>
+            <?php if (!empty($p['specs'][1][1]) && preg_match('/\d/', $p['specs'][1][1])): ?><span class="card-chip"><?php echo esc_html($p['specs'][1][1]); ?></span><?php endif; ?>
             <span class="text-link">Seriyi inceleyin <?php echo rle_icon('arrow'); ?></span>
         </span>
     </a><?php
@@ -77,7 +77,7 @@ function rle_guides() { ?>
 function rle_cta($title = 'Ölçüyü siz verin.<br>Seçenekleri birlikte netleştirelim.', $eyebrow = 'BİR EKRANDAN FAZLASI') {
     $settings = rle_settings();
     ?>
-<section class="project-cta"><div class="project-cta-copy"><p class="eyebrow eyebrow--light"><?php echo esc_html($eyebrow); ?></p><p class="project-cta-title"><?php echo wp_kses($title, array('br' => array())); ?></p><p class="project-cta-text">Genişlik, yükseklik, şehir ve tarih yeterli. Teknik ekibimiz uygun ürün ailesini ve kapsamı yazılı teklifle iletir.</p></div><div class="project-cta-actions"><a class="button button--light" href="<?php echo rle_link('led-ekran-teklif'); ?>#planlayici">Projeniz için teklif isteyin <?php echo rle_icon('arrow'); ?></a><a class="button button--outline-light" href="tel:<?php echo esc_attr(preg_replace('/[^+0-9]/', '', $settings['phone'])); ?>"><?php echo rle_icon('phone'); ?> <?php echo esc_html($settings['phone']); ?></a></div></section><?php
+<section class="project-cta"><div class="project-cta-copy"><p class="eyebrow eyebrow--light"><?php echo esc_html($eyebrow); ?></p><p class="project-cta-title"><?php echo wp_kses($title, array('br' => array())); ?></p><p class="project-cta-text">Genişlik, yükseklik, şehir ve tarih yeterli. Teknik ekibimiz uygun ürün ailesini ve kapsamı yazılı teklifle iletir.</p></div><div class="project-cta-actions"><a class="button button--light" href="<?php echo rle_link('iletisim'); ?>#planlayici">Projeniz için teklif isteyin <?php echo rle_icon('arrow'); ?></a><a class="button button--outline-light" href="tel:<?php echo esc_attr(preg_replace('/[^+0-9]/', '', $settings['phone'])); ?>"><?php echo rle_icon('phone'); ?> <?php echo esc_html($settings['phone']); ?></a></div></section><?php
 }
 
 function rle_faq_list($faqs, $open_first = false) {
@@ -111,7 +111,7 @@ function rle_field_gallery($title = 'Sahadan ve depodan gerçek kareler.', $eyeb
 }
 
 function rle_calc_teaser() {
-    ?><section class="section wrap" aria-labelledby="calc-teaser-title"><div class="calc-teaser" data-mini-calc><div class="calc-teaser-copy"><p class="eyebrow">ÜCRETSİZ ARAÇ</p><h2 id="calc-teaser-title">Hangi piksel aralığı size uygun?</h2><p>En yakın izleyicinin ekrana uzaklığını girin; başlangıç için önerilen piksel aralığını ve örnek ürün ailesini görün.</p><a class="text-link" href="<?php echo rle_link('led-ekran-hesaplama'); ?>">Tam hesaplama aracını açın <?php echo rle_icon('arrow'); ?></a></div><div class="calc-teaser-tool"><label for="mini-distance">En yakın izleme mesafesi</label><div class="range-row"><input id="mini-distance" type="range" min="0.5" max="20" step="0.5" value="3"><output for="mini-distance" data-mini-out>3 m</output></div><div class="mini-result" aria-live="polite"><div><span>Önerilen piksel aralığı</span><strong data-mini-pitch>P2.5 – P3.9</strong></div><div><span>Başlangıç serisi</span><strong data-mini-series>Rental LED / AIR</strong></div></div><p class="small muted">Yaklaşık başlangıç değeridir; içerik ve model belgesiyle doğrulanır.</p></div></div></section><?php
+    ?><section class="section wrap" aria-labelledby="calc-teaser-title"><div class="calc-teaser" data-mini-calc><div class="calc-teaser-copy"><p class="eyebrow">ÜCRETSİZ ARAÇ</p><h2 id="calc-teaser-title">Hangi piksel aralığı size uygun?</h2><p>En yakın izleyicinin ekrana uzaklığını girin; başlangıç için önerilen piksel aralığını ve örnek ürün ailesini görün.</p><a class="text-link" href="<?php echo rle_link('led-ekran-hesaplama'); ?>">Tam hesaplama aracını açın <?php echo rle_icon('arrow'); ?></a></div><div class="calc-teaser-tool"><label for="mini-distance">En yakın izleme mesafesi</label><div class="range-row"><input id="mini-distance" type="range" min="0.5" max="20" step="0.5" value="3"><output for="mini-distance" data-mini-out>3 m</output></div><div class="mini-result" aria-live="polite"><div><span>Önerilen piksel aralığı</span><strong data-mini-pitch>P2.6 – P3.9</strong></div><div><span>Başlangıç serisi</span><strong data-mini-series>Rental LED / AIR</strong></div></div><p class="small muted">Yaklaşık başlangıç değeridir; içerik ve model belgesiyle doğrulanır.</p></div></div></section><?php
 }
 
 function rle_latest_posts($limit = 3, $exclude = array()) {
