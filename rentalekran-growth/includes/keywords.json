@@ -58,37 +58,39 @@
     "blog-sayfasi": {
       "focus": "LED ekran blog",
       "title": "LED Ekran Blog | Kiralama, Satış ve Seçim | Rental Ekran",
-      "description": "LED ekran kiralama, satış, piksel aralığı ve proje seçimi yazıları. Rental Ekran bilgi merkezi."
+      "description": "LED ekran kiralama, satış, piksel aralığı ve proje seçimi yazıları. Rental Ekran bilgi merkezi.",
+      "name": "LED ekran blog"
     },
     "services": {
       "focus": "LED ekran hizmetleri",
       "title": "LED Ekran Satış, Kiralama ve Kurulum | Rental Ekran",
-      "description": "LED ekran satış, kiralama, keşif ve kurulum hizmetleri. İstanbul merkezli Rental Ekran proje kapsamı."
+      "description": "LED ekran satış, kiralama, keşif ve kurulum hizmetleri. İstanbul merkezli Rental Ekran proje kapsamı.",
+      "name": "LED ekran hizmetleri"
     },
     "hakkimizda": {
-      "title": "Hakkımızda | Rental Ekran",
-      "description": "Rental Ekran’ın LED ekran çözüm yaklaşımı, ürünleri ve iletişim bilgileri.",
+      "title": "Hakkımızda | Rental Ekran – TAHA LED Dış Ticaret A.Ş.",
+      "description": "Rental Ekran, TAHA LED Dış Ticaret A.Ş. çatısı altında İstanbul Şişli’den LED ekran satış ve kiralama projeleri yürütür. Yaklaşımımız, ürünlerimiz ve iletişim.",
       "name": "Hakkımızda"
     },
     "firma-bilgilerimiz": {
-      "title": "Firma Bilgileri | Rental Ekran",
-      "description": "Rental Ekran firma, iletişim ve adres bilgileri.",
+      "title": "Firma Bilgileri: Unvan, Vergi ve Banka | Rental Ekran",
+      "description": "Rental Ekran firma bilgileri: TAHA LED Dış Ticaret A.Ş. unvanı, Şişli adresi, vergi dairesi, ticaret sicil ve banka hesap bilgileri.",
       "name": "Firma bilgileri"
     },
     "case-studies": {
-      "title": "Projeler ve Referans İçerikleri | Rental Ekran",
-      "description": "Rental Ekran arşivindeki proje ve referans içeriklerini inceleyin.",
-      "name": "Projeler ve referans içerikleri"
+      "title": "LED Ekran Uygulama Alanları ve Saha Görselleri | Rental Ekran",
+      "description": "Sahne, fuar, gala, vitrin, toplantı ve zemin LED ekran uygulamaları: proje tipine göre doğru ürün ailesi ve sahadan gerçek görseller.",
+      "name": "Uygulama alanları ve saha görselleri"
     },
     "shipment": {
-      "title": "LED Ekran Sevkiyat ve Kurulum | Rental Ekran",
-      "description": "LED ekran sevkiyat ve kurulum kapsamını proje koşullarına göre değerlendirin.",
-      "name": "Sevkiyat ve kurulum içeriği"
+      "title": "LED Ekran Nakliye, Kurulum ve Söküm | Rental Ekran",
+      "description": "LED ekran sevkiyatı, flight case ile taşıma, kurulum ve söküm planı: mekân erişimi, takvim ve teslim kapsamı için kontrol listesi.",
+      "name": "Sevkiyat, kurulum ve söküm"
     },
     "partners": {
-      "title": "İş Ortakları | Rental Ekran",
-      "description": "Rental Ekran arşivindeki iş ortaklığı içeriklerini inceleyin.",
-      "name": "İş ortakları içeriği"
+      "title": "İş Ortaklığı ve Bayilik | Rental Ekran LED Ekran",
+      "description": "Ajans, organizasyon ve uygulama ekipleri için Rental Ekran ile LED ekran satış ve kiralama iş ortaklığı: kapsam, süreç ve iletişim.",
+      "name": "İş ortaklığı"
     },
     "led-ekran-secim-rehberi": {
       "title": "LED Ekran Seçim Rehberi: Ölçü, Piksel ve Mekân | Rental Ekran",
@@ -129,6 +131,24 @@
       "title": "Transparan LED Ekran | Cam ve Vitrin Uygulamaları",
       "description": "Transparan LED ekranları vitrin, cam yüzey ve tanıtım projeleri için inceleyin. Şeffaflık, parlaklık ve ölçüye göre uygun model için teklif alın.",
       "name": "Transparan LED Ekran"
+    },
+    "led-ekran-hesaplama": {
+      "focus": "LED ekran hesaplama",
+      "title": "LED Ekran Hesaplama: Piksel Aralığı, Çözünürlük, Kabin | Rental Ekran",
+      "description": "Ücretsiz LED ekran hesaplama aracı: izleme mesafesine göre piksel aralığı, ekran çözünürlüğü, kabin adedi, ağırlık ve güç tüketimini saniyeler içinde hesaplayın.",
+      "name": "LED ekran hesaplama aracı"
+    },
+    "led-ekran-sozlugu": {
+      "focus": "LED ekran terimleri",
+      "title": "LED Ekran Sözlüğü: Pitch, Nit, COB, GOB ve 30 Terim | Rental Ekran",
+      "description": "Piksel aralığı, nit, yenileme hızı, kabin, SMD, COB, GOB, IP sınıfı ve kontrol kartı: LED ekran teklif ve teknik tablolarındaki terimlerin sade Türkçe açıklamaları.",
+      "name": "LED ekran sözlüğü"
+    },
+    "sik-sorulan-sorular": {
+      "focus": "LED ekran sık sorulan sorular",
+      "title": "LED Ekran Sık Sorulan Sorular: Kiralama, Satış, Fiyat | Rental Ekran",
+      "description": "LED ekran kiralama, satış, fiyat, kurulum, iç/dış mekân ve teknik seçim hakkında en çok sorulan soruların kısa ve net yanıtları tek sayfada.",
+      "name": "LED ekran sık sorulan sorular"
     }
   },
   "faqs": {
@@ -172,6 +192,10 @@
       [
         "Yerinde keşif yapılır mı?",
         "İstanbul projelerinde mümkün olduğunda yerinde değerlendirme planlanır. Diğer şehirlerde fotoğraf ve plan üzerinden ilerlenir."
+      ],
+      [
+        "İstanbul dışına LED ekran gönderiyor musunuz?",
+        "Evet, Türkiye genelindeki projeler değerlendirilir. Şehir, tarih ve mekân bilgisiyle nakliye, kurulum ve teknik destek kapsamı teklifte ayrı kalemler olarak yazılır."
       ]
     ],
     "led-ekran-fiyatlari": [
@@ -182,6 +206,14 @@
       [
         "Satış ve kiralama fiyatı aynı mı hesaplanır?",
         "Hayır. Satışta ürün ve montaj yatırımı; kiralamada süre, stok, kurulum ve söküm öne çıkar."
+      ],
+      [
+        "LED ekran teklifinde hangi kalemler ayrı yazılmalı?",
+        "Ekranın gerçek ölçüsü ve kabin adedi, piksel aralığı ve model, kontrol sistemi, taşıyıcı yapı, nakliye, kurulum/söküm, operatör, garanti ve servis kapsamı ayrı ayrı yazılmalıdır. Böylece teklifler karşılaştırılabilir olur."
+      ],
+      [
+        "Kiralama fiyatı gün sayısıyla doğru orantılı mı artar?",
+        "Her zaman değil. Nakliye, kurulum ve söküm gibi sabit kalemler kısa kiralamada toplam bütçenin büyük kısmını oluşturabilir; bu nedenle gün sayısı teklifte ayrıca belirtilmelidir."
       ]
     ],
     "": [
@@ -200,6 +232,48 @@
       [
         "İstanbul’da LED ekran için nasıl teklif alınır?",
         "Rental Ekran’a ekran ölçüsünü, kullanım alanını, şehir ve tarih bilgisini ileterek teklif talebi hazırlanabilir. Model, kurulum ve teknik destek kapsamı proje koşullarına göre netleştirilir."
+      ]
+    ],
+    "led-ekran-secim-rehberi": [
+      [
+        "Hangi piksel aralığını seçmeliyim?",
+        "Başlangıç kuralı olarak en yakın izleyicinin metre cinsinden mesafesi kadar milimetre piksel aralığı seçilir: 3 m için P2.9–P3.9, 2 m için P1.9–P2.6, 1 m ve altı için P1.2 ve daha ince (ör. COB). Küçük yazı varsa bir kademe ince seçmek gerekebilir."
+      ],
+      [
+        "Ekran ölçüsünü nasıl belirlerim?",
+        "En uzak izleyicinin içeriği okuyabilmesi için ekran yüksekliği genellikle en uzak mesafenin yaklaşık 1/8–1/10’u kadar planlanır. Ölçü, kabin ölçüsünün tam katlarına yuvarlanır ve içerik oranı (ör. 16:9) ile birlikte kontrol edilir."
+      ],
+      [
+        "Sabit kurulumda rental kabin kullanılabilir mi?",
+        "Kullanılabilir; ancak sabit kurulumda bakım erişimi, havalandırma ve görünüm öncelikliyse ön bakımlı (Front) veya COB seriler daha uygun olabilir. Karar montaj yüzeyine ve bakım planına göre verilir."
+      ]
+    ],
+    "ic-mekan-dis-mekan-led-ekran": [
+      [
+        "İç mekân LED ekran dışarıda kullanılabilir mi?",
+        "Önerilmez. Dış mekânda güneş altında görünürlük için çok daha yüksek parlaklık ve belgelenmiş su/toz koruması gerekir; iç mekân modelleri bu koşullar için tasarlanmamıştır."
+      ],
+      [
+        "Dış mekân LED ekran için hangi IP sınıfı gerekir?",
+        "Yağmura doğrudan maruz kalan ön yüz için genellikle IP65 seviyesi aranır. Arka yüz, bağlantılar ve kurulum biçimi de değerlendirilir; kesin değer model belgesinden doğrulanır."
+      ],
+      [
+        "Vitrin camının arkasındaki ekran iç mekân mı sayılır?",
+        "Fiziksel olarak iç mekândadır ama güneş alıyorsa parlaklık ihtiyacı dış mekâna yaklaşır. Güneş yönü ve günün hangi saatlerinde içerik gösterileceği teklifte belirtilmelidir."
+      ]
+    ],
+    "led-ekran-hesaplama": [
+      [
+        "LED ekran çözünürlüğü nasıl hesaplanır?",
+        "Yatay piksel ≈ ekran genişliği (mm) ÷ piksel aralığı (mm); dikey piksel ≈ ekran yüksekliği (mm) ÷ piksel aralığı. Örneğin 4 m × 2,25 m P2.6 ekran yaklaşık 1536 × 864 piksel olur."
+      ],
+      [
+        "Kaç kabin gerekir?",
+        "Hedef genişlik kabin genişliğine, hedef yükseklik kabin yüksekliğine bölünür ve her ikisi yukarı yuvarlanır. 500 × 500 mm kabinle 4 × 3 m ekran 8 × 6 = 48 kabin gerektirir."
+      ],
+      [
+        "Hesaplayıcı sonuçları kesin teklif yerine geçer mi?",
+        "Hayır. Sonuçlar yaklaşık başlangıç değerleridir; kesin çözünürlük, ağırlık ve güç değerleri seçilen modelin teknik belgesine ve montaj projesine göre teklifte doğrulanır."
       ]
     ]
   },

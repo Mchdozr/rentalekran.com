@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Rental Ekran Growth
  * Description: Rental Ekran ürün kataloğu, proje planlayıcı ve teknik SEO katmanı. Eski içerikleri değiştirmez.
- * Version: 2.6.2
+ * Version: 3.0.0
  * Requires at least: 6.6
  * Requires PHP: 7.4
  * License: GPL-2.0-or-later
@@ -10,12 +10,17 @@
 defined('ABSPATH') || exit;
 define('RLE_DIR', plugin_dir_path(__FILE__));
 define('RLE_URL', plugin_dir_url(__FILE__));
+define('RLE_VERSION', '3.0.0');
 require_once RLE_DIR . 'includes/catalog.php';
+require_once RLE_DIR . 'includes/media.php';
+require_once RLE_DIR . 'includes/content.php';
+require_once RLE_DIR . 'includes/sections.php';
 require_once RLE_DIR . 'includes/seo.php';
 require_once RLE_DIR . 'includes/admin.php';
 require_once RLE_DIR . 'includes/contact.php';
 require_once RLE_DIR . 'includes/layout.php';
 require_once RLE_DIR . 'includes/blog.php';
+require_once RLE_DIR . 'includes/geo.php';
 
 function rle_force_live_index($robots) {
     if (!rle_live() || rle_preview() || rle_original()) return $robots;
@@ -66,6 +71,7 @@ add_filter('template_include', function ($template) {
     if (rle_original() || !rle_shell_active()) return $template;
     if (rle_route() !== null) return RLE_DIR . 'templates/page.php';
     if (is_singular('post')) return RLE_DIR . 'templates/single-post.php';
+    if (is_404()) return RLE_DIR . 'templates/404.php';
     return $template;
 }, 999);
 add_action('wp_enqueue_scripts', function () {
@@ -74,7 +80,27 @@ add_action('wp_enqueue_scripts', function () {
     global $wp_styles, $wp_scripts;
     foreach ((array) $wp_styles->queue as $handle) if (!in_array($handle, array('admin-bar', 'dashicons'), true)) wp_dequeue_style($handle);
     foreach ((array) $wp_scripts->queue as $handle) if ($handle !== 'admin-bar') wp_dequeue_script($handle);
-    wp_enqueue_style('rle-site', RLE_URL . 'assets/site.css', array(), '2.6.2');
-    wp_enqueue_script('rle-planner', RLE_URL . 'assets/planner.js', array(), '2.6.2', true);
+    wp_enqueue_style('rle-site', RLE_URL . 'assets/site.css', array(), RLE_VERSION);
+    wp_enqueue_script('rle-planner', RLE_URL . 'assets/planner.js', array(), RLE_VERSION, array('in_footer' => true, 'strategy' => 'defer'));
 }, PHP_INT_MAX);
+
+/**
+ * After a deploy the page cache (WP Fastest Cache on production) still holds
+ * HTML that points at the previous CSS/JS. Purge once per plugin version.
+ */
+function rle_purge_caches_on_upgrade() {
+    if (get_option('rle_asset_version') === RLE_VERSION) return;
+    update_option('rle_asset_version', RLE_VERSION, false);
+    if (function_exists('wpfc_clear_all_cache')) wpfc_clear_all_cache(true);
+    if (isset($GLOBALS['wp_fastest_cache']) && method_exists($GLOBALS['wp_fastest_cache'], 'deleteCache')) $GLOBALS['wp_fastest_cache']->deleteCache(true);
+    if (function_exists('rocket_clean_domain')) rocket_clean_domain();
+    if (function_exists('w3tc_flush_all')) w3tc_flush_all();
+    if (function_exists('litespeed_purge_all')) litespeed_purge_all();
+    do_action('litespeed_purge_all');
+    if (function_exists('wp_cache_clear_cache')) wp_cache_clear_cache();
+    wp_cache_flush();
+    flush_rewrite_rules(false);
+}
+add_action('init', 'rle_purge_caches_on_upgrade', 99);
+
 // No database content, credentials, theme, permalink settings or business data is changed on activation.

@@ -43,6 +43,7 @@ add_action('template_redirect', function () {
     $width = sanitize_text_field(wp_unslash(isset($_POST['width']) ? $_POST['width'] : ''));
     $height = sanitize_text_field(wp_unslash(isset($_POST['height']) ? $_POST['height'] : ''));
     $distance = sanitize_text_field(wp_unslash(isset($_POST['distance']) ? $_POST['distance'] : ''));
+    $date = sanitize_text_field(wp_unslash(isset($_POST['date']) ? $_POST['date'] : ''));
     $note = sanitize_textarea_field(wp_unslash(isset($_POST['note']) ? $_POST['note'] : ''));
     if ($name === '' || !is_email($email) || strlen(preg_replace('/\D/', '', $phone)) < 8) {
         rle_contact_redirect($route, 'error');
@@ -67,6 +68,7 @@ add_action('template_redirect', function () {
         'Şehir: ' . ($city !== '' ? $city : 'Belirtilmedi'),
         'Ölçü: ' . $width . ' × ' . $height . ' m',
         'İzleme mesafesi: ' . ($distance !== '' ? $distance : 'Belirtilmedi'),
+        'Tarih / süre: ' . ($date !== '' ? $date : 'Belirtilmedi'),
         'Not: ' . ($note !== '' ? $note : 'Yok'),
         'Sayfa: ' . $route,
     ));
@@ -81,7 +83,7 @@ add_action('template_redirect', function () {
 
 function rle_contact_notice() {
     if (isset($_GET['rle_sent'])) {
-        echo '<p class="rle-notice ok" role="status">Talebiniz iletildi. En kısa sürede dönüş yapacağız.</p>';
+        echo '<p class="rle-notice ok" role="status" data-track-sent>Talebiniz iletildi. Teknik ekibimiz en kısa sürede dönüş yapacak.</p>';
         return;
     }
     if (isset($_GET['rle_error'])) {

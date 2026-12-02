@@ -31,14 +31,8 @@ function rle_apply_keyword_seo($routes) {
     }
     return $routes;
 }
-function rle_render_faq($slug) {
-    $faqs = rle_keyword_faqs($slug);
-    if (!$faqs) return;
-    echo '<section class="section wrap faq"><p class="eyebrow">SIK SORULANLAR</p><h2>Arama yapanların sorduğu sorular.</h2>';
-    foreach ($faqs as $qa) {
-        echo '<details><summary>'.esc_html($qa[0]).'</summary><p>'.esc_html($qa[1]).'</p></details>';
-    }
-    echo '</section>';
+function rle_render_faq($slug, $title = 'Arama yapanların sorduğu sorular') {
+    rle_faq_section(rle_keyword_faqs($slug), $title);
 }
 function rle_legacy_content($slug) {
     static $data;
@@ -72,7 +66,10 @@ function rle_routes() {
         'ic-mekan-dis-mekan-led-ekran'=>array('name'=>'İç mekân mı, dış mekân mı?','title'=>'İç Mekân ve Dış Mekân LED Ekran Farkları | Rental Ekran','description'=>'İç ve dış mekân LED ekran seçerken parlaklık, koruma, bakım ve montaj farklarını inceleyin. Vitrin, sahne ve sabit projeler için seçim kriterleri.'),
         'led-ekran-kiralama'=>array('name'=>'LED ekran kiralama','title'=>'LED Ekran Kiralama | Sahne, Fuar, Etkinlik | Rental Ekran','description'=>'Sahne, fuar ve etkinlikler için LED ekran kiralama talebinizi hazırlayın. İstanbul ve Türkiye genelindeki projeler için tarih, ölçü ve mekâna göre teklif alın.'),
         'led-ekran-satisi'=>array('name'=>'LED ekran satışı','title'=>'LED Ekran Satışı | Satın Alma ve Proje | Rental Ekran','description'=>'LED ekran satışı ve satın alma: kalıcı kurulum, piksel aralığı ve montaj kapsamına göre proje teklifi. İstanbul merkezli Rental Ekran.'),
-        'istanbul-led-ekran'=>array('name'=>'İstanbul LED ekran satış ve kiralama','title'=>'İstanbul LED Ekran Kiralama ve Satış | Şişli | Rental Ekran','description'=>'Şişli, İstanbul merkezli Rental Ekran ile LED ekran satış ve kiralama projenizi planlayın. Türkiye genelindeki talepler için ölçü, tarih ve mekânı paylaşın.')
+        'istanbul-led-ekran'=>array('name'=>'İstanbul LED ekran satış ve kiralama','title'=>'İstanbul LED Ekran Kiralama ve Satış | Şişli | Rental Ekran','description'=>'Şişli, İstanbul merkezli Rental Ekran ile LED ekran satış ve kiralama projenizi planlayın. Türkiye genelindeki talepler için ölçü, tarih ve mekânı paylaşın.'),
+        'led-ekran-hesaplama'=>array('name'=>'LED ekran hesaplama aracı','title'=>'LED Ekran Hesaplama: Piksel Aralığı, Çözünürlük, Kabin | Rental Ekran','description'=>'Ücretsiz LED ekran hesaplama aracı: izleme mesafesine göre piksel aralığı, ekran çözünürlüğü, kabin adedi, ağırlık ve güç tüketimini saniyeler içinde hesaplayın.'),
+        'led-ekran-sozlugu'=>array('name'=>'LED ekran sözlüğü','title'=>'LED Ekran Sözlüğü: Pitch, Nit, COB, GOB ve 30 Terim | Rental Ekran','description'=>'Piksel aralığı, nit, yenileme hızı, kabin, SMD, COB, GOB, IP sınıfı ve kontrol kartı: LED ekran teklif ve teknik tablolarındaki terimlerin sade Türkçe açıklamaları.'),
+        'sik-sorulan-sorular'=>array('name'=>'LED ekran sık sorulan sorular','title'=>'LED Ekran Sık Sorulan Sorular: Kiralama, Satış, Fiyat | Rental Ekran','description'=>'LED ekran kiralama, satış, fiyat, kurulum, iç/dış mekân ve teknik seçim hakkında en çok sorulan soruların kısa ve net yanıtları tek sayfada.')
     );
     foreach (rle_products() as $product) $routes[$product['slug']] = $product;
     return rle_apply_keyword_seo($routes);
@@ -124,7 +121,8 @@ function rle_map_url() {
 }
 function rle_map() {
     $settings = rle_settings();
-    ?><section class="section wrap rle-map"><h2>Rental Ekran İstanbul iletişim noktası</h2><address><?php echo esc_html($settings['address']); ?><br><a href="tel:<?php echo esc_attr(preg_replace('/[^+0-9]/', '', $settings['phone'])); ?>"><?php echo esc_html($settings['phone']); ?></a><br><a href="mailto:<?php echo esc_attr($settings['email']); ?>"><?php echo esc_html($settings['email']); ?></a></address><p><a href="<?php echo esc_url(rle_map_url()); ?>" target="_blank" rel="noopener noreferrer">Adresi Google Haritalar’da aç ↗</a></p><iframe title="Rental Ekran İstanbul adres haritası" src="<?php echo esc_url(rle_map_url() . '&output=embed'); ?>" width="100%" height="320" style="border:0;max-width:100%" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></section><?php
+    $tel = preg_replace('/[^+0-9]/', '', $settings['phone']);
+    ?><section class="section wrap rle-map" aria-labelledby="map-title"><div class="map-card"><div class="map-copy"><p class="eyebrow">ŞİŞLİ · İSTANBUL</p><h2 id="map-title">Rental Ekran İstanbul iletişim noktası</h2><address><span><?php echo esc_html($settings['address']); ?></span><a href="tel:<?php echo esc_attr($tel); ?>"><?php echo esc_html($settings['phone']); ?></a><a href="mailto:<?php echo esc_attr($settings['email']); ?>"><?php echo esc_html($settings['email']); ?></a></address><p class="small muted">Ziyaret öncesi lütfen telefonla randevu planlayın.</p><a class="button button--ghost" href="<?php echo esc_url(rle_map_url()); ?>" target="_blank" rel="noopener noreferrer">Yol tarifi al <span aria-hidden="true">↗</span></a></div><div class="map-frame" data-map-src="<?php echo esc_url(rle_map_url() . '&output=embed'); ?>"><button class="map-load" type="button">Haritayı yükle <span aria-hidden="true">↓</span></button><noscript><iframe title="Rental Ekran İstanbul adres haritası" src="<?php echo esc_url(rle_map_url() . '&output=embed'); ?>" width="600" height="360" style="border:0" loading="lazy"></iframe></noscript></div></div></section><?php
 }
 function rle_image_dimensions($relative) {
     $path = RLE_DIR . ltrim($relative, '/');
@@ -134,7 +132,34 @@ function rle_image_dimensions($relative) {
 }
 function rle_social_image($slug = null) {
     $product = $slug !== null ? rle_product($slug) : null;
-    $relative = $product && !empty($product['image']) ? $product['image'] : 'assets/rental-led-ekran.webp';
-    $size = getimagesize(RLE_DIR . $relative);
+    $relative = $product && !empty($product['image']) ? $product['image'] : 'assets/img/og-rental-ekran.jpg';
+    $size = is_file(RLE_DIR . $relative) ? getimagesize(RLE_DIR . $relative) : array(1200, 630);
     return array('url' => RLE_URL . $relative, 'width' => $size[0], 'height' => $size[1]);
+}
+
+/**
+ * Resolve an internal slug to a URL: plugin route first, then a published post.
+ * Returns '' when the target does not exist yet (e.g. a queued article).
+ */
+function rle_smart_url($slug) {
+    if ($slug === null) return '';
+    if (array_key_exists($slug, rle_routes())) return rle_navigation_url($slug);
+    static $cache = array();
+    if (!array_key_exists($slug, $cache)) {
+        $post = get_page_by_path($slug, OBJECT, 'post');
+        $cache[$slug] = ($post && $post->post_status === 'publish') ? get_permalink($post) : '';
+    }
+    return $cache[$slug];
+}
+
+/** Cheap content fingerprint used as dateModified / sitemap lastmod. */
+function rle_content_modified() {
+    static $time;
+    if ($time === null) {
+        $time = 0;
+        foreach (array('includes/keywords.json', 'includes/products.json', 'includes/content.php', 'templates/page.php', 'templates/guides.php') as $rel) {
+            if (is_file(RLE_DIR . $rel)) $time = max($time, filemtime(RLE_DIR . $rel));
+        }
+    }
+    return $time ?: time();
 }
