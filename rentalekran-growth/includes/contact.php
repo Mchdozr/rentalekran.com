@@ -8,14 +8,47 @@ function rle_contact_redirect($route, $status) {
     exit;
 }
 
-add_action('template_redirect', function () {
-    $path = trim((string) ($GLOBALS['wp']->request ?? ''), '/');
-    $redirects = array(
+/** Old URLs Google still requests: send them to the current page on the same topic. */
+function rle_legacy_redirect_target($path) {
+    $map = array(
         'ornek-sayfa' => '/',
         'elementor-3277' => '/transparan-led-ekran/',
+        'blog' => '/blog-sayfasi/',
+        'dub-serisi-rental-ekran' => '/rental-led-ekran/',
+        'ali-serisi-rental-ekran' => '/rental-led-ekran/',
+        'meg-serisi-rental-ekran' => '/rental-led-ekran/',
+        'miz-serisi-rental-ekran' => '/rental-led-ekran/',
+        'dogru-led-ekrani-secme-rehberi' => '/led-ekran-secim-rehberi/',
+        'led-kontrol-kartlari-ile-icerik-yonetimi' => '/led-ekran-kontrol-sistemi-secimi/',
+        'rgb-led-panellerin-avantajlari' => '/urunlerimiz/',
+        'kurumsal-etkinliklerde-led-ekran-kullanimi-profesyonel-sunum-rehberi' => '/konferans-toplanti-led-ekran/',
+        'led-ekran-icerigi-nasil-hazirlanir' => '/led-ekran-secim-rehberi/',
+        'led-ekran-mi-projeksiyon-mu-dogru-secim-nasil-yapilir' => '/led-ekran-secim-rehberi/',
+        'led-ekran-turleri-ve-kullanim-alanlari' => '/urunlerimiz/',
+        'pixel-araligi-pitch-kavrami' => '/piksel-araligi-nedir-led-ekran/',
+        'led-ekran-teknolojisi-ve-gelecegii' => '/led-ekran-sozlugu/',
+        'colorlight-a35' => '/led-ekran-kontrol-sistemi-secimi/',
+        'colorlight-e80' => '/led-ekran-kontrol-sistemi-secimi/',
     );
-    if (isset($redirects[$path])) {
-        wp_safe_redirect(home_url($redirects[$path]), 301);
+    if (isset($map[$path])) return $map[$path];
+    $slug = basename($path);
+    if (isset($map[$slug]) && preg_match('#^[0-9]{4}/#', $path)) return $map[$slug];
+    if (preg_match('#^(?:blog/)?page/[0-9]+$#', $path) || preg_match('#^[0-9]+$#', $path)) return '/blog-sayfasi/';
+    if (preg_match('#^[0-9]{4}(?:/[0-9]{2}(?:/[0-9]{2})?)?$#', $path)) return '/blog-sayfasi/';
+    if (strpos($path, 'category/') === 0) return '/blog-sayfasi/';
+    if ($path === 'author' || strpos($path, 'author/') === 0) return '/hakkimizda/';
+    if ($path === 'portfolio' || strpos($path, 'portfolio/') === 0 || strpos($path, 'portfolio-category/') === 0) return '/case-studies/';
+    if (strpos($path, 'metform-form/') === 0) return '/iletisim/';
+    if (strpos($path, 'liquid-archives/') === 0 || strpos($path, 'liquid-title-wrapper/') === 0) return '/';
+    return '';
+}
+
+add_action('template_redirect', function () {
+    if (!rle_enabled()) return;
+    $path = trim((string) ($GLOBALS['wp']->request ?? ''), '/');
+    $target = rle_legacy_redirect_target($path);
+    if ($target !== '') {
+        wp_safe_redirect(home_url($target), 301);
         exit;
     }
     if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST' || empty($_POST['rle_contact'])) return;

@@ -121,6 +121,40 @@ add_action('wp_head', function () {
     echo '<link rel="alternate" type="text/plain" title="LLM özeti" href="' . esc_url(home_url('/llms.txt')) . '">' . "\n";
 }, 7);
 
+/**
+ * Tell IndexNow (Bing, Yandex) about the public URLs once per plugin version.
+ * Runs only on the production host, after the key file route is registered.
+ */
+function rle_ping_indexnow() {
+    if (!rle_live()) return;
+    $host = wp_parse_url(home_url('/'), PHP_URL_HOST);
+    if ($host !== 'rentalekran.com' && $host !== 'www.rentalekran.com') return;
+    if (get_option('rle_indexnow_version') === RLE_VERSION) return;
+    $urls = array();
+    foreach (rle_routes() as $slug => $page) {
+        if ($slug === 'ornek-sayfa' || $slug === 'elementor-3277' || rle_canonical_target($slug) !== $slug) continue;
+        $urls[] = rle_canonical_for($slug);
+    }
+    foreach (get_posts(array('post_type' => 'post', 'post_status' => 'publish', 'numberposts' => 50)) as $post) {
+        $urls[] = get_permalink($post);
+    }
+    $urls = array_values(array_unique(array_filter($urls)));
+    if (!$urls) return;
+    wp_remote_post('https://api.indexnow.org/indexnow', array(
+        'timeout' => 3,
+        'blocking' => false,
+        'headers' => array('Content-Type' => 'application/json; charset=utf-8'),
+        'body' => wp_json_encode(array(
+            'host' => 'rentalekran.com',
+            'key' => RLE_INDEXNOW_KEY,
+            'keyLocation' => home_url('/' . RLE_INDEXNOW_KEY . '.txt'),
+            'urlList' => $urls,
+        )),
+    ));
+    update_option('rle_indexnow_version', RLE_VERSION);
+}
+add_action('init', 'rle_ping_indexnow', 100);
+
 /** Head cleanup inside the plugin shell. */
 add_action('template_redirect', function () {
     if (!rle_shell_active()) return;

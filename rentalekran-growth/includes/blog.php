@@ -140,6 +140,11 @@ function rle_blog_post_schema() {
             'wordCount' => $words,
             'articleSection' => $cats ? $cats[0]->name : 'LED Ekran',
             'inLanguage' => 'tr-TR',
+            'about' => array(
+                array('@type' => 'Thing', 'name' => 'LED ekran'),
+                array('@id' => $home . '#organization'),
+            ),
+            'speakable' => array('@type' => 'SpeakableSpecification', 'cssSelector' => array('h1', '.page-lead')),
             'isPartOf' => array('@type' => 'Blog', '@id' => rle_canonical_for('blog-sayfasi') . '#blog', 'name' => 'Rental Ekran LED ekran blogu', 'url' => rle_canonical_for('blog-sayfasi')),
         ),
         array('@type' => 'BreadcrumbList', 'itemListElement' => array(

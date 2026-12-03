@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Rental Ekran Growth
  * Description: Rental Ekran ürün kataloğu, proje planlayıcı ve teknik SEO katmanı. Eski içerikleri değiştirmez.
- * Version: 3.0.0
+ * Version: 3.0.1
  * Requires at least: 6.6
  * Requires PHP: 7.4
  * License: GPL-2.0-or-later
@@ -10,7 +10,7 @@
 defined('ABSPATH') || exit;
 define('RLE_DIR', plugin_dir_path(__FILE__));
 define('RLE_URL', plugin_dir_url(__FILE__));
-define('RLE_VERSION', '3.0.0');
+define('RLE_VERSION', '3.0.1');
 require_once RLE_DIR . 'includes/catalog.php';
 require_once RLE_DIR . 'includes/media.php';
 require_once RLE_DIR . 'includes/content.php';
