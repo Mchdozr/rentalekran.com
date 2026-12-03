@@ -128,8 +128,9 @@ add_action('wp_head', function () {
 function rle_ping_indexnow() {
     if (!rle_live()) return;
     $host = wp_parse_url(home_url('/'), PHP_URL_HOST);
-    if ($host !== 'rentalekran.com' && $host !== 'www.rentalekran.com') return;
+    if (!is_string($host) || ($host !== 'rentalekran.com' && $host !== 'www.rentalekran.com')) return;
     if (get_option('rle_indexnow_version') === RLE_VERSION) return;
+    if (get_transient('rle_indexnow_retry')) return;
     $urls = array();
     foreach (rle_routes() as $slug => $page) {
         if ($slug === 'ornek-sayfa' || $slug === 'elementor-3277' || rle_canonical_target($slug) !== $slug) continue;
@@ -140,18 +141,22 @@ function rle_ping_indexnow() {
     }
     $urls = array_values(array_unique(array_filter($urls)));
     if (!$urls) return;
-    wp_remote_post('https://api.indexnow.org/indexnow', array(
-        'timeout' => 3,
-        'blocking' => false,
+    $response = wp_remote_post('https://api.indexnow.org/indexnow', array(
+        'timeout' => 5,
         'headers' => array('Content-Type' => 'application/json; charset=utf-8'),
         'body' => wp_json_encode(array(
-            'host' => 'rentalekran.com',
+            'host' => $host,
             'key' => RLE_INDEXNOW_KEY,
             'keyLocation' => home_url('/' . RLE_INDEXNOW_KEY . '.txt'),
             'urlList' => $urls,
         )),
     ));
-    update_option('rle_indexnow_version', RLE_VERSION);
+    $code = is_wp_error($response) ? 0 : (int) wp_remote_retrieve_response_code($response);
+    if ($code === 200 || $code === 202) {
+        update_option('rle_indexnow_version', RLE_VERSION);
+        return;
+    }
+    set_transient('rle_indexnow_retry', 1, 15 * MINUTE_IN_SECONDS);
 }
 add_action('init', 'rle_ping_indexnow', 100);
 

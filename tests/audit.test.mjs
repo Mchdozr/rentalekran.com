@@ -45,6 +45,9 @@ assert.match(seo, /liquid-footer/);
 assert.match(seo, /is_category\(\)/);
 assert.match(seo, /dub-serisi-rental-ekran/);
 assert.match(geo, /api\.indexnow\.org/);
+assert.match(geo, /'host' => \$host/);
+assert.match(geo, /rle_indexnow_retry/);
+assert.doesNotMatch(geo, /blocking' => false/);
 assert.match(read('includes/blog.php'), /speakable/);
 
 /* Plugin wiring */
