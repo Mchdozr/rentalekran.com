@@ -36,6 +36,19 @@ assert.match(contact, /get_transient\(\$key\)/);
 assert.match(contact, /wp_mail/);
 assert.match(contact, /ornek-sayfa/);
 assert.match(contact, /elementor-3277/);
+assert.match(contact, /rle_legacy_redirect_target/);
+assert.match(contact, /dogru-led-ekrani-secme-rehberi/);
+assert.match(contact, /pixel-araligi-pitch-kavrami/);
+assert.match(contact, /category\//);
+assert.match(seo, /wp_get_post_parent_id/);
+assert.match(seo, /liquid-footer/);
+assert.match(seo, /is_category\(\)/);
+assert.match(seo, /dub-serisi-rental-ekran/);
+assert.match(geo, /api\.indexnow\.org/);
+assert.match(geo, /'host' => \$host/);
+assert.match(geo, /rle_indexnow_retry/);
+assert.doesNotMatch(geo, /blocking' => false/);
+assert.match(read('includes/blog.php'), /speakable/);
 
 /* Plugin wiring */
 for (const inc of ['catalog', 'media', 'content', 'sections', 'seo', 'admin', 'contact', 'layout', 'blog', 'geo']) {

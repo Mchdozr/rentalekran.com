@@ -36,7 +36,7 @@ add_filter('pre_get_document_title', function ($title) {
     return !empty($meta['title']) ? $meta['title'] : $title;
 }, 999);
 add_filter('wp_robots', function ($robots) {
-    if (rle_preview() || (rle_enabled() && (rle_original() || is_search() || is_404() || is_attachment() || is_author() || is_page(rle_demo_ids())))) {
+    if (rle_preview() || (rle_enabled() && (rle_original() || is_search() || is_404() || is_attachment() || is_author() || is_category() || is_tag() || is_tax() || is_date() || is_page(rle_demo_ids())))) {
         $robots['noindex'] = true; unset($robots['index']);
     }
     return $robots;
@@ -195,6 +195,8 @@ add_action('wp_head', function () {
 // Core sitemaps remain responsible for posts and other genuine content.
 add_filter('wp_sitemaps_taxonomies', function ($taxonomies) {
     unset($taxonomies['liquid-portfolio-category']);
+    // Category archives are thin duplicates of the blog index.
+    if (rle_live()) return array();
     return $taxonomies;
 });
 add_filter('wp_sitemaps_post_types', function ($types) {
@@ -207,6 +209,10 @@ add_filter('wp_sitemaps_posts_query_args', function ($args, $post_type) {
     if (!rle_live()) return $args;
     if ($post_type !== 'page') return $args;
     $exclude = rle_demo_ids();
+    foreach (array('blog', 'dub-serisi-rental-ekran', 'ali-serisi-rental-ekran', 'meg-serisi-rental-ekran', 'miz-serisi-rental-ekran') as $legacy_slug) {
+        $legacy_page = get_page_by_path($legacy_slug);
+        if ($legacy_page) $exclude[] = $legacy_page->ID;
+    }
     foreach (rle_routes() as $slug=>$page) {
         $post = $slug === '' ? get_post(get_option('page_on_front')) : get_page_by_path($slug === 'transparan-led-ekran' ? 'elementor-3277' : $slug);
         if ($post) $exclude[] = $post->ID;
@@ -234,3 +240,26 @@ add_action('init', function () {
     }
     wp_register_sitemap_provider('rentalekran', new RLE_Sitemap_Provider());
 });
+
+/** Attachment permalinks duplicate the parent (often /yazi/air-star/). Send them to the parent. */
+add_action('template_redirect', function () {
+    if (!rle_enabled() || !is_attachment()) return;
+    $id = get_queried_object_id();
+    $parent = wp_get_post_parent_id($id);
+    $target = $parent ? get_permalink($parent) : wp_get_attachment_url($id);
+    if (!$target) return;
+    wp_safe_redirect($target, 301);
+    exit;
+}, 1);
+
+/** Theme-builder query copies of the same URL (?liquid-footer=footer). */
+add_action('template_redirect', function () {
+    if (!rle_enabled() || is_admin()) return;
+    $strip = array();
+    foreach (array('liquid-footer', 'liquid-header') as $key) {
+        if (isset($_GET[$key])) $strip[] = $key;
+    }
+    if (!$strip) return;
+    wp_safe_redirect(remove_query_arg($strip), 301);
+    exit;
+}, 0);
